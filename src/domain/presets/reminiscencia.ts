@@ -1,0 +1,93 @@
+import { desdeV1, type TemplateConfig } from '../rules/config'
+
+/** Plantilla extraída de docs/reference/PLANTILLA_HOJA_DE_PERSONAJE.xlsx (spec §8.1). */
+export const reminiscencia: TemplateConfig = desdeV1({
+  version: 1,
+  levels: { min: 1, max: 20 },
+  xp: {
+    mode: 'incremental',
+    thresholds: {
+      '2': 900, '3': 2700, '4': 6500, '5': 14000, '6': 23000, '7': 34000, '8': 48000, '9': 64000,
+      '10': 85000, '11': 101000, '12': 122000, '13': 137000, '14': 157000, '15': 177000,
+      '16': 202000, '17': 232000, '18': 262000, '19': 302000, '20': 342000,
+    },
+  },
+  primaryStats: [
+    { key: 'fuerza', name: 'Fuerza', abbr: 'FUE' },
+    { key: 'destreza', name: 'Destreza', abbr: 'DES' },
+    { key: 'constitucion', name: 'Constitución', abbr: 'CON' },
+    { key: 'inteligencia', name: 'Inteligencia', abbr: 'INT' },
+    { key: 'sabiduria', name: 'Sabiduría', abbr: 'SAB' },
+    { key: 'apariencia', name: 'Apariencia', abbr: 'APA' },
+  ],
+  pointsTotal: 72,
+  creationRange: { min: 1, max: 30 },
+  modifier: { preset: 'dnd' },
+  proficiency: {
+    mode: 'auto_threshold',
+    threshold: 14,
+    byLevel: [
+      { from: 1, to: 4, bonus: 2 },
+      { from: 5, to: 8, bonus: 4 },
+      { from: 9, to: 12, bonus: 6 },
+      { from: 13, to: 16, bonus: 8 },
+      { from: 17, to: 20, bonus: 10 },
+    ],
+  },
+  secondaryStats: {
+    enabled: true,
+    map: {
+      fuerza: [{ key: 'estamina', name: 'Estamina' }, { key: 'musculatura', name: 'Musculatura' }],
+      destreza: [{ key: 'balance', name: 'Balance' }, { key: 'punteria', name: 'Puntería' }],
+      constitucion: [{ key: 'resistencia', name: 'Resistencia' }, { key: 'salud', name: 'Salud' }],
+      inteligencia: [{ key: 'conocimiento', name: 'Conocimiento' }, { key: 'logica', name: 'Lógica' }],
+      sabiduria: [{ key: 'voluntad', name: 'Fuerza de voluntad' }, { key: 'intuicion', name: 'Intuición' }],
+      apariencia: [{ key: 'carisma', name: 'Carisma' }, { key: 'verborrea', name: 'Verborrea' }],
+    },
+  },
+  armorClass: [
+    { key: 'bloqueo', name: 'Bloqueo', base: 10, stats: ['constitucion'], addProficiency: false },
+    { key: 'esquivar', name: 'Esquivar', base: 10, stats: ['destreza'], addProficiency: false },
+    { key: 'ataque', name: 'Ataque', base: 'd20', stats: ['fuerza', 'destreza'], addProficiency: false },
+  ],
+  resources: [
+    { key: 'vida', name: 'Vida', base: 20, spentLabel: 'Daño sufrido', color: 'vida' },
+    { key: 'mana', name: 'Maná', base: 20, spentLabel: 'Usado', color: 'mana' },
+    { key: 'cordura', name: 'Cordura', base: 20, spentLabel: 'Perdida', color: 'cordura' },
+  ],
+  tiers: [
+    { key: 'ss', name: 'SS', color: '#f0cb7e' },
+    { key: 's', name: 'S', color: '#f49a96' },
+    { key: 'a', name: 'A', color: '#c9b2f5' },
+    { key: 'b', name: 'B', color: '#98c9f6' },
+    { key: 'c', name: 'C', color: '#86dcc0' },
+    { key: 'd', name: 'D', color: '#e2b98c' },
+    { key: 'e', name: 'E', color: '#b3aaa3' },
+  ],
+  equipmentSlots: [
+    { key: 'hombrera_izq', name: 'Hombrera izquierda', icon: 'hombrera', allowsModifiers: true },
+    { key: 'casco', name: 'Casco', icon: 'casco', allowsModifiers: true },
+    { key: 'hombrera_der', name: 'Hombrera derecha', icon: 'hombrera', allowsModifiers: true },
+    { key: 'mano_izq', name: 'Mano izquierda', icon: 'mano', allowsModifiers: true },
+    { key: 'pechera', name: 'Pechera', icon: 'pechera', allowsModifiers: true },
+    { key: 'mano_der', name: 'Mano derecha', icon: 'mano', allowsModifiers: true },
+    { key: 'anillo_izq', name: 'Anillo izquierdo', icon: 'anillo', allowsModifiers: true },
+    { key: 'grebas', name: 'Grebas', icon: 'grebas', allowsModifiers: true },
+    { key: 'anillo_der', name: 'Anillo derecho', icon: 'anillo', allowsModifiers: true },
+    { key: 'arma_principal', name: 'Arma principal', icon: 'arma', allowsModifiers: true },
+    { key: 'botas', name: 'Botas', icon: 'botas', allowsModifiers: true },
+    { key: 'arma_secundaria', name: 'Arma secundaria', icon: 'daga', allowsModifiers: true },
+    { key: 'amuleto_izq', name: 'Amuleto izquierdo', icon: 'amuleto', allowsModifiers: true },
+    { key: 'mochila', name: 'Mochila', icon: 'mochila', allowsModifiers: false },
+    { key: 'amuleto_der', name: 'Amuleto derecho', icon: 'amuleto', allowsModifiers: true },
+  ],
+  secondarySkills: { mode: 'free' },
+  modules: {
+    chest: true,
+    missions: true,
+    weaknesses: true,
+    business: { enabled: true, feePercent: 30, feeName: 'Susurradores' },
+    skillImprovement: { enabled: true, twentiesNeeded: 10 },
+  },
+  weightUnit: 'kg',
+})

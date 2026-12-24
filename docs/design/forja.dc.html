@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Forja · Hoja de personaje</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500&family=Nunito:wght@400;600;700&display=swap">
+<style>
+body{margin:0;background:#151315}
+a{color:#b3aaa3;text-decoration:none}a:hover{color:#f0ebe6}
+</style>
+</helmet>
+<div style="min-height: 1000px; background: #151315; color: #f0ebe6; font-family: Nunito, sans-serif; font-size: 15px; display: flex; flex-wrap: wrap;">
+<nav aria-label="Secciones de la mesa" style="flex: 1 1 228px; box-sizing: border-box; padding: 26px 16px; background: #121012; border-right: 1px solid #2a252a; display: flex; flex-direction: column; gap: 22px;">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px;"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15h12l4-4H8Z M7 15v3h6v-3M10 18v3" fill="none" stroke="#f08a5d" stroke-width="1.5" stroke-linejoin="round"></path><path d="M14 4l1 3M18 5l-1.5 2.5M10 5l1.5 2.5" stroke="#e6b450" stroke-width="1.4" stroke-linecap="round"></path></svg><div><p style="margin: 0; font-family: Literata, serif; font-size: 21px; font-weight: 700;">Grimorio</p><p style="margin: 0; font-size: 13px; color: #b3aaa3;">Ecos de Valdren</p></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 16px;">
+<a href="#" aria-current="page" style="display: flex; align-items: center; gap: 12px; color: #f0ebe6; background: #241f24; border-radius: 10px; padding: 10px 12px; font-weight: 700;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6Z M9 8h6M9 12h6M9 16h4" fill="none" stroke="#f6a983" stroke-width="1.6"></path></svg>Hoja</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5Z" fill="none" stroke="#86d6e4" stroke-width="1.6"></path></svg>Habilidades</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 9 15M20 4h-5M20 4v5M7 13l4 4M5 19l3-3" fill="none" stroke="#e2b98c" stroke-width="1.6" stroke-linecap="round"></path></svg>Equipo</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4Z M8 8V5h8v3M4 13h16" fill="none" stroke="#f0cb7e" stroke-width="1.6"></path></svg>Inventario y baúl</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v17M5 4h12l-3 4 3 4H5" fill="none" stroke="#98c9f6" stroke-width="1.6" stroke-linejoin="round"></path></svg>Misiones</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4Z M20 5h-6M20 5v13h-6" fill="none" stroke="#86dcc0" stroke-width="1.6"></path></svg>Información</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="#c9b2f5" stroke-width="1.6"></circle><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.8 3 6" fill="none" stroke="#c9b2f5" stroke-width="1.6"></path></svg>Conocidos</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 20H3Z M12 10v4M12 17v.5" fill="none" stroke="#f5a3c1" stroke-width="1.6" stroke-linejoin="round"></path></svg>Debilidades</a>
+</div>
+<p style="margin: auto 8px 0; font-size: 13px; color: #b3aaa3;">Máster: Laura · Reminiscencia</p>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 36px; display: flex; flex-direction: column; gap: 20px;">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px;">
+<svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><path d="M44 3 80 24v40L44 85 8 64V24Z" fill="#1d1a1d" stroke="#f08a5d" stroke-width="1.5" stroke-linejoin="round"></path><text x="44" y="56" text-anchor="middle" font-family="Literata, serif" font-size="34" font-weight="600" fill="#f0ebe6">S</text></svg>
+<div style="flex: 1 1 260px; min-width: 0;">
+<h1 style="margin: 0; font-family: Literata, serif; font-weight: 700; font-size: 40px; line-height: 1.1;">Sebastián</h1>
+<p style="margin: 4px 0 0; color: #b3aaa3;"><span style="font-family: Literata, serif; font-style: italic; font-size: 18px; color: #f6a983;">El Errante</span> · Humano · Nivel 5 · 25 años · 1,80 m</p>
+</div>
+<div style="flex: 1 1 280px; max-width: 400px;">
+<div style="display: flex; justify-content: space-between;"><span style="color: #b3aaa3;">Experiencia</span><span style="font-weight: 700; font-variant-numeric: tabular-nums;">17.750 / 23.000</span></div>
+<div aria-hidden="true" style="margin-top: 8px; height: 8px; background: #2a252a; border-radius: 4px;"><div style="width: 42%; height: 8px; background: #e6b450; border-radius: 4px;"></div></div>
+<p style="margin: 6px 0 0; font-size: 13px; color: #b3aaa3;">Faltan 5.250 para nivel 6</p>
+</div>
+</header>
+<section aria-label="Recursos" style="display: flex; flex-wrap: wrap; gap: 14px;">
+<div style="flex: 1 1 200px; background: #1d1a1d; border: 1px solid #2f2a2f; border-radius: 14px; padding: 14px 18px;"><div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-weight: 700; color: #f49a96;">Vida</span><span style="font-family: Literata, serif; font-size: 22px; font-weight: 700;">14 / 20</span></div><div aria-hidden="true" style="margin-top: 8px; height: 8px; background: #2a252a; border-radius: 4px;"><div style="width: 70%; height: 8px; background: #ef6f6a; border-radius: 4px;"></div></div></div>
+<div style="flex: 1 1 200px; background: #1d1a1d; border: 1px solid #2f2a2f; border-radius: 14px; padding: 14px 18px;"><div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-weight: 700; color: #92c3f5;">Maná</span><span style="font-family: Literata, serif; font-size: 22px; font-weight: 700;">12 / 20</span></div><div aria-hidden="true" style="margin-top: 8px; height: 8px; background: #2a252a; border-radius: 4px;"><div style="width: 60%; height: 8px; background: #5fa8f0; border-radius: 4px;"></div></div></div>
+<div style="flex: 1 1 200px; background: #1d1a1d; border: 1px solid #2f2a2f; border-radius: 14px; padding: 14px 18px;"><div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-weight: 700; color: #d3b3f5;">Cordura</span><span style="font-family: Literata, serif; font-size: 22px; font-weight: 700;">18 / 20</span></div><div aria-hidden="true" style="margin-top: 8px; height: 8px; background: #2a252a; border-radius: 4px;"><div style="width: 90%; height: 8px; background: #c08cf0; border-radius: 4px;"></div></div></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+<section aria-labelledby="fo-stats" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;"><h2 id="fo-stats" style="margin: 0; font-family: Literata, serif; font-size: 24px; font-weight: 600;">Estadísticas</h2><span style="margin-left: auto; font-size: 14px; color: #b3aaa3;">Competencia +4 desde base 14</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="6">
+<div style="flex: 1 1 220px; background: {{ s.tint }}; border: 1px solid {{ s.line }}; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 12px;">
+<span style="width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid {{ s.ink }}; color: {{ s.ink }}; font-size: 13px; font-weight: 700; letter-spacing: .04em;">{{ s.abbr }}</span>
+<div style="flex: 1; min-width: 0;"><p style="margin: 0; font-family: Literata, serif; font-size: 18px; font-weight: 600;">{{ s.name }}</p><p style="margin: 0; font-size: 13px; color: #b3aaa3;">base {{ s.score }}</p></div>
+<p style="margin: 0; font-family: Literata, serif; font-size: 30px; font-weight: 700; color: {{ s.ink }}; font-variant-numeric: tabular-nums;">{{ s.dice }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid {{ s.line }};">
+<sc-for list="{{ s.subs }}" as="u" hint-placeholder-count="2">
+<div style="display: flex; justify-content: space-between; font-size: 14px;"><span style="color: #c4bcb5;">{{ u.name }} · {{ u.score }}</span><span style="font-weight: 700; font-variant-numeric: tabular-nums;">{{ u.dice }}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+<section aria-labelledby="fo-ac" style="background: #1d1a1d; border: 1px solid #2f2a2f; border-radius: 14px; padding: 16px 18px;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z" fill="none" stroke="#b6c8da" stroke-width="1.6"></path></svg><h2 id="fo-ac" style="margin: 0; font-family: Literata, serif; font-size: 19px; font-weight: 600; color: #b6c8da;">Armor class</h2></div>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="color: #b3aaa3;">Bloqueo</span><span style="font-family: Literata, serif; font-size: 22px; font-weight: 700;">12</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="color: #b3aaa3;">Esquivar</span><span style="font-family: Literata, serif; font-size: 22px; font-weight: 700;">16</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="color: #b3aaa3;">Ataque</span><span style="font-family: Literata, serif; font-size: 22px; font-weight: 700;">d20 + 9</span></div>
+</div>
+</section>
+<section aria-labelledby="fo-eq" style="background: #1d1a1d; border: 1px solid #2f2a2f; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 10px;"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 9 15M20 4h-5M20 4v5M7 13l4 4M5 19l3-3" fill="none" stroke="#e2b98c" stroke-width="1.6" stroke-linecap="round"></path></svg><h2 id="fo-eq" style="margin: 0; font-family: Literata, serif; font-size: 19px; font-weight: 600; color: #e2b98c;">Equipado</h2></div>
+<p style="margin: 0;"><span style="font-weight: 700;">Espada de hueso</span> <span style="font-size: 13px; color: #98c9f6;">· Tier B</span><br><span style="font-size: 14px; color: #b3aaa3;">Arma principal · +2 FUE</span></p>
+<p style="margin: 0;"><span style="font-weight: 700;">Pechera de cuero</span> <span style="font-size: 13px; color: #86dcc0;">· Tier C</span><br><span style="font-size: 14px; color: #b3aaa3;">Pechera · +1 Bloqueo</span></p>
+<a href="#" style="font-size: 14px; font-weight: 700; color: #e2b98c;">Ver las 15 ranuras</a>
+</section>
+<section aria-labelledby="fo-sk" style="background: #1d1a1d; border: 1px solid #2f2a2f; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; align-items: center; gap: 10px;"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5Z" fill="none" stroke="#86d6e4" stroke-width="1.6"></path></svg><h2 id="fo-sk" style="margin: 0; font-family: Literata, serif; font-size: 19px; font-weight: 600; color: #86d6e4;">Golpe sísmico</h2></div>
+<p style="margin: 0; font-size: 14px; color: #b3aaa3;">3 de maná · +3 al dado · veintes 7 / 10</p>
+<div aria-hidden="true" style="height: 6px; background: #2a252a; border-radius: 3px;"><div style="width: 70%; height: 6px; background: #62c6dc; border-radius: 3px;"></div></div>
+<button type="button" style="margin-top: 6px; min-height: 44px; font: inherit; font-weight: 700; color: #151315; background: #86d6e4; border: 0; border-radius: 10px; cursor: pointer;">Sumar un veinte</button>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const mk = (abbr, name, score, dice, rgb, ink, subs) => ({ abbr, name, score, dice, ink, subs, tint: 'rgba(' + rgb + ',.07)', line: 'rgba(' + rgb + ',.32)' });
+return {
+stats: [
+mk('FUE', 'Fuerza', 12, '+3', '240,138,93', '#f6a983', [{ name: 'Estamina', score: 12, dice: '+1' }, { name: 'Musculatura', score: 12, dice: '+1' }]),
+mk('DES', 'Destreza', 14, '+6', '92,201,167', '#86dcc0', [{ name: 'Balance', score: 14, dice: '+6' }, { name: 'Puntería', score: 14, dice: '+6' }]),
+mk('CON', 'Constitución', 12, '+1', '230,180,80', '#f0cb7e', [{ name: 'Resistencia', score: 10, dice: '+0' }, { name: 'Salud', score: 14, dice: '+6' }]),
+mk('INT', 'Inteligencia', 10, '+0', '111,179,242', '#98c9f6', [{ name: 'Conocimiento', score: 12, dice: '+1' }, { name: 'Lógica', score: 8, dice: '−1' }]),
+mk('SAB', 'Sabiduría', 12, '+1', '179,148,240', '#c9b2f5', [{ name: 'F. voluntad', score: 13, dice: '+1' }, { name: 'Intuición', score: 11, dice: '+0' }]),
+mk('APA', 'Apariencia', 12, '+1', '240,127,168', '#f5a3c1', [{ name: 'Carisma', score: 14, dice: '+6' }, { name: 'Verborrea', score: 10, dice: '+0' }])
+]
+};
+}
+}
+</script>
+</body>
+</html>

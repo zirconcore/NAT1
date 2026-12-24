@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /mesa/
+Disallow: /ajustes
+Disallow: /restablecer

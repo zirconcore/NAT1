@@ -1,0 +1,4 @@
+# Seguridad de la cadena de suministro: solo se instalan versiones publicadas hace más de 24 h
+# (1440 minutos). Es el mismo valor que pnpm 11 trae por defecto; aquí queda explícito para
+# que todas las versiones de pnpm resuelvan igual.
+minimumReleaseAge: 1440

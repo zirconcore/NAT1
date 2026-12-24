@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # pnpm/setup instala pnpm y Node, restaura la caché del store y ejecuta
+      # `pnpm install --frozen-lockfile`.
+      - uses: pnpm/setup@v3
+        with:
+          version: 12
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+
+      - run: pnpm lint
+      - run: pnpm typecheck
+      # Front y API (con PGlite en memoria, igual que en desarrollo).
+      - run: pnpm test
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+        env:
+          CI: 'true'
+      - run: pnpm build
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: capturas
+          path: e2e/__screens__
+
+  # Las mismas migraciones y pruebas de la API contra un Postgres de verdad (el que trae
+  # instalado la imagen de Ubuntu de GitHub; sin contenedores).
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
+        with:
+          version: 12
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+      - name: Arrancar Postgres
+        run: |
+          sudo systemctl start postgresql.service
+          sudo -u postgres psql -c "alter user postgres password 'postgres'"
+      - name: Pruebas de la API sobre Postgres
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        run: pnpm exec vitest run server --no-file-parallelism
+      - name: Migrar una base vacía con el comando de Railway
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        run: node server/src/db/migrar.ts && node server/src/db/migrar.ts

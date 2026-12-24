@@ -1,0 +1,34 @@
+Necesito desarrollar una Plataforma web (Desktop, Tablet, Phone) la cual cumplirá la función de ser la herramienta de gestión de partidas de juegos de rol principalmente basados en DnD la aplicación deberá contar interfaces que respeten los fundamentos de UX y UI además de ser accesibles para cualquier tipo de público.
+Requerimientos
+Registro, Login y Recuperación de Cuenta: La plataforma deberá permitir que el usuario se registre haga login y pueda recuperar su cuenta de forma segura respetando los estándares y privacidad y seguridad en línea junto con autenticación de identidad y doble factor de seguridad. Datos necesarios del usuario para registrarse (Nombre, Apellido, Nickname, correo electrónico, Celular y verificar tanto correo como numero mediante un código que le llegara a los respectivos), la recuperación de cuenta se realizara únicamente por medio del correo al cual se le debe enviar un link para que el usuario cambie contraseña estos respetando que solo pueda recuperar su cuenta y no la de alguien más.
+Creación de Mesa (Partida): Todos los usuarios pueden crear su propia partida con el nombre que deseen la cual en el contexto de DnD se conoce como mesa o campaña en la cual el usuario que la creo ser el Master de la misma y podrá invitar a diferentes usuarios a esta misma ya sea compartiendo el Código de partida el cual debe ser único por partida o agregándolo por medio de un botón de invitar el cual podrá hacer o por el Nick o correo de los usurarios, los usuarios que son invitados serán asignados como jugadores.
+
+Configuración Inicial de la Mesa (Partida): Al crear la mesa esta deberá ser configurada inicialmente al abrirla por primera vez, en este caso se escoger alguna plantilla según el juego de rol para iniciar se podrá escoger la plantilla de DnD clásico, Reminiscencia o una personalizada la cual se podrá guardar si se quiere hacer otra partida con esa misma configuración.
+
+la plantilla de Reminiscencia la sacara del Excel llamado Plantilla Hoja de Personaje
+En esta configuración se configurará, nivel mas bajo y nivel máximo en la partida (el cual aplica para todas las criaturas).
+Experiencia por nivel se debe escoger si la experiencia para subir de nivel es lineal o incremental, en el caso de ser incremental el usuario debe ingresar el valor por nivel de experiencia necesario, ósea si se pone nivel 1 el mas bajo y nivel 20 el mas alto se debe poner el valor por cada nivel en este ejemplo seria 5000 para nivel 2, 8000 nivel 3 y así sucesivamente.
+Estadísticas Principales: Se deben ingresar cuantas y cuáles son las estadísticas principales junto con la sumatoria total de puntos que deben dar estas estadísticas y aparte establecer el bonificador que tendrán las estadísticas que obtendrá cada una según los puntos base asignados el bonificador es el mismo para todas las estadísticas por ende solo se ingresa una vez.
+
+Estadísticas Secundarias: estas se basan de las estadísticas principales y de cada principal se despliegan 2 secundarias, los puntos asignables a estas estadísticas dependen de cuanto se asigno a la principal, por ejemplo si Fuerza es la principal y el puse 15 puntos entonces a las 2 secundarias que serian en este caso estamina y musculatura tengo que repartirles según yo crea 30 puntos entre ellas y puedo dejar 20, 10 o 15,15 o 25 , 5 pero respetando los 30 puntos que serian el doble de la estadística principal a estas también les afecta de la misma forma el bonificador.
+Armor class: Aquí se establecen los valores de este los cuales serían el Bloqueo, Esquivar y Ataque, se debe decidir con que estadística principal se relación cada una y aplica el bonificador de dicha estadística
+Tier o clasificación de ítems: Aquí se asignará cuantas clasificaciones de ítems existen y cuales son por ejemplo la siguiente va de mayor a menor. TIER Equipo: SS, S, A, B, C, D, E
+Las demás configuraciones necesarias las tomara de estudiar el Excel llamado Plantilla hoja de personaje.
+
+Otras Especificaciones, Ya dentro de la partida se tendrá lo siguiente
+Features para el máster
+Glosario de habilidades: El máster tendrá su glosario de habilidades en el cual el puede crear, editar, eliminar o actualizar las habilidades que el quiera las cuales tendrán la siguiente información: Nombre, Descripción, Coste.
+Glosario de Razas: El máster podrá crear las razas que quiera, estas razas tendrán unas estadísticas que enfaticen a su raza el máster distribuirá las estadistas, pero el stat block seguirá la platilla de la partida ya que todos los personajes y NPC utilizan la misma plantilla de estadísticas, aquí el máster pondrá Nombre, Descripción, Estadísticas (Opcional), Imagen (opcional).
+Glosario de NPC: El master podra crear los NPC’s que desee, asignándoles, foto, nombre, descripción, historia, raza (al asignar la raza se desplegaran las estadísticas base de dicha raza y el master las ajustara para ese npc según lo necesario), nivel, conocidos, información que conoce el npc, afinidad (amistad, enemistad) con personajes o otros npcs, inventario.
+Glosario de Informacion: Aquí el master escribira sus notas durtante la partida o por fuera de la misma.
+Glosario de Items: Aquí el master creara los item, armas, armadurtas y demás objetos que el quiera, los cuales tendrán imagen, nombre, tier, descripción, efectos, habilidades que dan.
+
+El master desde su panel podra darle a un jugador o NPC, uno o varios objetos con sus cantidades he igualmente una o varias habilidades si lo desea
+
+
+Features para los jugadores
+
+Los jugadores al entrar por primera vez a la partida asignaran Imagen, Nombre, Apodo (Opcional), edad altura y sus estadísticas a su personaje y el master las aprobara o no, en caso de que no el jugador las correguira y volverá a pedir aprobación.
+
+Los jugadores tiene pestañas donde verán sus estadísticas junto con su foto, armor class, Mana si tienen, otra pestañá para sus habilidades, equipamiento , inventario y baul, misisones, información, conocidos, habilidades secundarias y debilidades.
+

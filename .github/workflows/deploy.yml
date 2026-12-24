@@ -1,0 +1,46 @@
+name: Deploy (front)
+
+# main → producción · staging → staging. Cada rama usa el Environment de GitHub del mismo
+# nombre, con sus secretos y variables (ver docs/DESPLIEGUE.md).
+#
+# Solo publica el front y la Pages Function en Cloudflare. La API la despliega Railway por su
+# cuenta al recibir el push (con "esperar a CI" activado en .railway/railway.ts), y corre las
+# migraciones antes de cambiar de versión.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main, staging]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.event.workflow_run.head_branch || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  web:
+    # Solo si CI pasó (o si se lanzó a mano).
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: ${{ (github.event.workflow_run.head_branch || github.ref_name) == 'main' && 'production' || 'staging' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: pnpm/setup@v3
+        with:
+          version: 12
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+      - run: pnpm build
+      # `pages deploy` sube dist/ y compila la carpeta functions/ (el proxy /api/*).
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=${{ github.event.workflow_run.head_branch || github.ref_name }}
